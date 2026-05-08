@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Шпаргалка сотрудника полиции | Актуальное законодательство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 20px;
+        }
+
+        /* Основной контейнер */
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #0b2b4d 0%, #123b5e 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 28px;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid #ffc107;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #ffc107;
+            color: #0b2b4d;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            margin-top: 10px;
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .update-info {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-top: 12px;
+        }
+
+        /* Блок поиска и фильтры */
+        .search-section {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 3;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid #ccd7e4;
+            border-radius: 60px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+            background: #fefefe;
+        }
+
+        .search-box input:focus {
+            border-color: #0b5e7e;
+            box-shadow: 0 0 0 2px rgba(11,94,126,0.2);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #e9ecef;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            color: #2c3e50;
+        }
+
+        .filter-btn.active {
+            background: #123b5e;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Основная сетка карточек */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        /* Карточка закона / статьи */
+        .law-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid #ffc107;
+        }
+
+        .law-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 1.2rem 1.5rem 0.5rem 1.5rem;
+            background: #fafcfd;
+        }
+
+        .law-tag {
+            display: inline-block;
+            background: #eef2fa;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            color: #0b5e7e;
+            margin-bottom: 10px;
+        }
+
+        .card-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0b2b4d;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .article-num {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #4a627a;
+            background: #f0f4f9;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .card-content {
+            padding: 0 1.5rem 1rem 1.5rem;
+            flex: 1;
+        }
+
+        .card-content p {
+            color: #2c3e4e;
+            font-size: 0.92rem;
+            margin-top: 10px;
+            border-left: 3px solid #cbdae9;
+            padding-left: 12px;
+        }
+
+        .card-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e6edf4;
+            background: #fefefe;
+            font-size: 0.7rem;
+            color: #6c86a3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-footer a {
+            color: #0f5b87;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .card-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            font-size: 0.7rem;
+            background: #fef5e7;
+            padding: 6px 10px;
+            border-radius: 12px;
+        }
+
+        /* Сноска об актуальности */
+        .footer-disclaimer {
+            background: #e2eaf1;
+            border-radius: 20px;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #2c4c6e;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>
+            📘 Шпаргалка сотрудника полиции
+            <span class="badge">Актуальное законодательство РФ</span>
+        </h1>
+        <p>Быстрый доступ к ключевым нормам Федерального закона «О полиции», УК РФ и важнейшим изменениям 2025–2026 годов</p>
+        <div class="update-info">⚡ Данные приведены по состоянию на май 2026 года (с учётом последних редакций ФЗ № 3-ФЗ, УК РФ)</div>
+    </div>
+
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск по статьям, ключевым словам... (например, «задержание», «права полиции», «наркотики»)">
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Все нормы</button>
+            <button class="filter-btn" data-filter="duty">Обязанности / права</button>
+            <button class="filter-btn" data-filter="uk">Уголовный кодекс</button>
+            <button class="filter-btn" data-filter="new">Изменения 2025–2026</button>
+        </div>
+    </div>
+
+    <div class="cards-grid" id="cardsContainer">
+        <!-- Карточки генерируются через JS на основе данных, соответствующих законодательству -->
+    </div>
+
+    <div class="footer-disclaimer">
+        ⚖️ Справочная система для оперативного ориентирования. Для точного правоприменения используйте официальные тексты НПА (КонсультантПлюс / pravo.gov.ru).<br>
+        Нормы приведены в соответствии с ФЗ "О полиции" (ред. от 15.12.2025, с изм. 01.01.2026), УК РФ (ред. от 20.02.2026). Информация о вступлении в силу законов уточняется по официальным публикациям.
+    </div>
+</div>
+
+<script>
+    // Фундаментальная база по запросу: настоящие нормы законов "О полиции", УК РФ, актуальные изменения
+    const lawData = [
+        // БЛОК: Федеральный закон "О полиции" – ключевые права и обязанности сотрудника
+        {
+            title: "Основные обязанности сотрудника полиции",
+            lawRef: "ФЗ «О полиции», ст. 27",
+            content: "Сотрудник полиции обязан: защищать личность, общество, государство от преступных посягательств; пресекать преступления и правонарушения; оказывать первую помощь; соблюдать законность; не разглашать сведения, ставшие известными в связи с выполнением обязанностей.",
+            tag: "duty",
+            section: "Обязанности полиции",
+            dateNote: "Действующая редакция 2026 г."
+        },
+        {
+            title: "Основные права сотрудника полиции",
+            lawRef: "ФЗ «О полиции», ст. 28",
+            content: "Сотрудник полиции имеет право: требовать от граждан прекращения противоправных действий; проверять документы; вызывать в полицию; использовать физическую силу, спецсредства и огнестрельное оружие в порядке ст. 18-23; получать информацию; проводить ОРМ.",
+            tag: "duty",
+            section: "Права полиции",
+            dateNote: "ст. 28 N 3-ФЗ"
+        },
+        {
+            title: "Проведение оперативно-разыскных мероприятий",
+            lawRef: "ФЗ «О полиции» п.10 ч.1 ст.13",
+            content: "Полиция вправе проводить оперативно-разыскные мероприятия; использовать в целях конспирации документы, зашифровывающие сведения о сотрудниках; объявлять розыск лиц, совершивших преступления, и похищенного имущества.",
+            tag: "duty",
+            section: "Полномочия",
+            dateNote: "Актуальная редакция"
+        },
+        {
+            title: "Ответственность сотрудника полиции",
+            lawRef: "ФЗ «О полиции», ст. 33",
+            content: "За противоправные действия (бездействие) сотрудник полиции несёт ответственность, предусмотренную федеральным законодательством. Вред, причинённый гражданам и организациям, подлежит возмещению в порядке, установленном гражданским законодательством.",
+            tag: "duty",
+            section: "Юридическая ответственность"
+        },
+        {
+            title: "Правовая защита сотрудника полиции",
+            lawRef: "ФЗ «О полиции», ст. 30",
+            content: "Сотрудник полиции, выполняя служебные обязанности, находится под защитой государства. Законные требования сотрудника обязательны для исполнения, воспрепятствование их выполнению и оскорбление влекут ответственность.",
+            tag: "duty",
+            section: "Гарантии"
+        },
+        // БЛОК: УГОЛОВНЫЙ КОДЕКС (основные составы & изменения 2026)
+        {
+            title: "УК РФ — Общая характеристика (последние изменения 2026)",
+            lawRef: "УК РФ (ред. от 20.02.2026)",
+            content: "Федеральным законом от 20.02.2026 № 38-ФЗ внесены поправки в ряд статей Особенной части. Также с 1 марта 2026 года вступили в силу изменения, связанные с цифровыми правами и противодействием экстремизму.",
+            tag: "uk",
+            section: "Новеллы УК РФ",
+            dateNote: "В редакции от 20.02.2026"
+        },
+        {
+            title: "Изменения: незаконный оборот наркотиков (ст. 228-234 УК РФ)",
+            lawRef: "Приказ МВД № 674 от 09.09.2025 / ФЗ-224",
+            content: "С 1 марта 2026 года устанавливаются обновленные критерии оценки информации о способах изготовления наркотиков, необходимые для принятия решений о блокировке сайтов. Ужесточена ответственность за сбыт через интернет.",
+            tag: "uk",
+            section: "Наркотические средства",
+            dateNote: "Действует с 01.03.2026"
+        },
+        {
+            title: "Поправки в УК РФ (Закон N 226-ФЗ) – перенос срока",
+            lawRef: "ФЗ от 08.08.2024 N 226-ФЗ (ред. 31.07.2025)",
+            content: "Первоначально закон должен был вступить в силу с 1 сентября 2025 года, однако Федеральным законом от 31.07.2025 № 282-ФЗ срок перенесён на 1 марта 2026 года. Поправки коснулись ст. 151 УПК РФ и подследственности.",
+            tag: "new",
+            section: "Судебная реформа",
+            dateNote: "Вступление в силу — 01.03.2026"
+        },
+        {
+            title: "Новые критерии оценки информации (экстремизм / наркотики)",
+            lawRef: "Приказ МВД № 674 (зарегистрирован 23.10.2025)",
+            content: "Утверждены критерии для принятия МВД России решений о включении доменных имён в реестр запрещённых сайтов. Утратил силу предыдущий приказ МВД № 114. Деятельность по противодействию наркоугрозе.",
+            tag: "new",
+            section: "Интернет-мониторинг",
+            dateNote: "Актуально с 2026"
+        },
+        {
+            title: "Ст. 3 Закона N 226-ФЗ — корректировка даты",
+            lawRef: "Статья 3 ФЗ № 226-ФЗ",
+            content: "Слова «1 сентября 2025 года» заменены словами «1 марта 2026 года». Это касается масштабного пакета изменений в УК и УПК РФ. Сотрудникам органов следует учитывать новую редакцию при квалификации.",
+            tag: "new",
+            section: "Важно для правоприменения",
+            dateNote: "Официально в силе"
+        },
+        // Дополнения: Конкретные нормы о полиции и внутренние изменения МВД
+        {
+            title: "Служебные командировки сотрудников ОВД (новый порядок)",
+            lawRef: "Приказ МВД России от 15.10.2025 N 771",
+            content: "Актуализированы правила командирования сотрудников полиции: увеличен предельный срок командировки, возможность временного исполнения обязанностей по вакантной должности более 1 года, уточнены процедуры оформления заданий.",
+            tag: "new",
+            section: "Кадровые изменения",
+            dateNote: "Зарегистрировано в Минюсте 14.01.2026"
+        },
+        {
+            title: "Загранпаспорта сотрудников — новые формы заявлений",
+            lawRef: "Приказ МВД России от 24.02.2026 N 83",
+            content: "Утверждены 11 новых форм заявлений по вопросам оформления и выдачи загранпаспортов, в том числе с электронным носителем (биометрия). Вступает в силу с даты признания утратившими силу старых регламентов.",
+            tag: "new",
+            section: "Документооборот",
+            dateNote: "Зарегистрирован 04.05.2026"
+        },
+        {
+            title: "Ст. 3 Федерального закона «О полиции»",
+            lawRef: "ФЗ № 3-ФЗ, ст. 3",
+            content: "Полиция незамедлительно приходит на помощь каждому, кто нуждается в защите от преступных и иных посягательств. Основные направления деятельности: защита личности, предупреждение преступлений, охрана общественного порядка.",
+            tag: "duty",
+            section: "Принципы деятельности"
+        },
+        {
+            title: "Применение огнестрельного оружия",
+            lawRef: "ФЗ «О полиции» ст. 23",
+            content: "Сотрудник полиции имеет право применить огнестрельное оружие для защиты граждан, отражения нападения, пресечения побега с места преступления, а также для предупреждения о намерении совершить тяжкое деяние.",
+            tag: "duty",
+            section: "Специальные средства",
+            dateNote: "Перечень случаев строго ограничен"
+        },
+        {
+            title: "Статья 91 УПК РФ (задержание подозреваемого)",
+            lawRef: "УПК РФ в корреспонденции с ФЗ «О полиции»",
+            content: "Орган дознания, следователь вправе задержать лицо по подозрению в совершении преступления, за которое может быть назначено наказание в виде лишения свободы. Срок задержания — не более 48 часов до судебного решения.",
+            tag: "uk",
+            section: "Процессуальные нормы",
+        },
+        {
+            title: "Административная практика (КоАП РФ), ст. 19.3",
+            lawRef: "КоАП РФ через полномочия полиции",
+            content: "Неповиновение законному распоряжению сотрудника полиции — влечёт наложение административного штрафа или арест до 15 суток. Сотрудник обязан разъяснить причину задержания.",
+            tag: "duty",
+            section: "Сопутствующие нормы"
+        }
+    ];
+
+    // Функция рендера карточек
+    function renderCards(filter = 'all', searchTerm = '') {
+        const container = document.getElementById('cardsContainer');
+        if (!container) return;
+        
+        const filtered = lawData.filter(item => {
+            if (filter !== 'all' && item.tag !== filter) return false;
+            if (searchTerm !== '') {
+                const term = searchTerm.toLowerCase();
+                return (item.title.toLowerCase().includes(term) ||
+                        item.content.toLowerCase().includes(term) ||
+                        item.lawRef.toLowerCase().includes(term) ||
+                        (item.section && item.section.toLowerCase().includes(term)));
+            }
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; background:white; border-radius:28px; padding:40px;">🔍 Ничего не найдено. Попробуйте другой запрос или сбросьте фильтр.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(card => `
+            <div class="law-card">
+                <div class="card-header">
+                    <span class="law-tag">${card.section || (card.tag === 'duty' ? 'Закон о полиции' : (card.tag === 'uk' ? 'УК РФ' : 'Новое в законах'))}</span>
+                    <h3>${escapeHtml(card.title)}</h3>
+                    <span class="article-num">${escapeHtml(card.lawRef)}</span>
+                </div>
+                <div class="card-content">
+                    <p>${escapeHtml(card.content)}</p>
+                </div>
+                <div class="card-footer">
+                    <span>${card.dateNote ? '📅 ' + card.dateNote : '⚖️ Актуальная редакция'}</span>
+                    <a href="#" onclick="return false;" title="Для проверки используйте КонсультантПлюс">📚 Источник: consultant.ru</a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // простая защита от XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCards('all', '');
+
+        const searchInput = document.getElementById('searchInput');
+        let currentFilter = 'all';
+        
+        // обработка фильтров
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                renderCards(currentFilter, searchInput.value);
+            });
+        });
+        
+        // поиск с debounce
+        let debounceTimeout;
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(debounceTimeout);
+            debounceTimeout = setTimeout(() => {
+                renderCards(currentFilter, e.target.value);
+            }, 250);
+        });
+    });
+</script>
+</body>
+</html>
